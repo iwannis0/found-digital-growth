@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarCheck, CalendarClock, ChefHat, LayoutDashboard, PencilLine, Receipt, ShoppingBag, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import { Pricing, type PricingPlan } from "@/components/blocks/pricing";
 import { localizePath } from "@/lib/i18n";
-import { blackFriday, priced, savingLabel } from "@/lib/offers";
+import { festiveOffer, priced, savingLabel } from "@/lib/offers";
 import { OfferCountdown } from "@/components/offer-countdown";
 import { siteConfig } from "@/lib/site-config";
 import { FAQList } from "@/components/faq-list";
@@ -25,25 +25,25 @@ const solutionIcons = { booking: CalendarCheck, shop: ShoppingBag, restaurant: U
 const toNumber = (price: string) => price.replace(/[^\d]/g, "");
 
 const enPlans: PricingPlan[] = [
-  { name: "Professional Website Foundation", short: "Foundation", setup: "€699", sale: "€599", monthly: "€49", monthlySale: "€29", best: "Small businesses that need a professional, credible online presence.", minutes: "15 minutes", popular: false,
+  { name: "Professional Website Foundation", short: "Foundation", setup: "€599", sale: "€499", monthly: "€49", monthlySale: "€29", best: "Small businesses that need a professional, credible online presence.", minutes: "15 minutes", popular: false,
     items: ["Up to 4 pages", "1 design revision round", "Responsive, mobile-first design", "Contact form", "Google Maps", "WhatsApp / click-to-call", "SEO foundations: titles, sitemap and structured data", "Google Analytics setup", "Launch on your domain with SSL"],
     care: ["Hosting, SSL and backups", "Uptime and security monitoring", "Technical updates"] },
-  { name: "Custom Growth Website", short: "Growth", setup: "€899", sale: "€699", monthly: "€69", monthlySale: "€49", best: "Businesses that want a stronger website built around visibility, enquiries and bookings.", minutes: "30 minutes", popular: true,
+  { name: "Custom Growth Website", short: "Growth", setup: "€699", sale: "€599", monthly: "€69", monthlySale: "€49", best: "Businesses that want a stronger website built around visibility, enquiries and bookings.", minutes: "30 minutes", popular: true,
     items: ["5 to 7 pages", "2 design revision rounds", "Custom design direction", "Conversion-focused page structure", "Content refinement", "Google Business Profile setup & optimisation", "Local SEO foundations", "Analytics, Search Console & conversion tracking", "Enquiry or booking form", "WhatsApp and click-to-call", "Speed optimisation"],
     care: ["Hosting, SSL and backups", "Uptime and security monitoring", "Technical updates", "Monthly analytics check"] },
-  { name: "Advanced Digital Presence", short: "Advanced", setup: "€1,099", sale: "€899", monthly: "€119", monthlySale: "€89", best: "Businesses that need a larger website with more functionality, a stronger conversion structure and priority care.", minutes: "60 minutes", popular: false,
+  { name: "Advanced Digital Presence", short: "Advanced", setup: "€799", sale: "€699", monthly: "€119", monthlySale: "€89", best: "Businesses that need a larger website with more functionality, a stronger conversion structure and priority care.", minutes: "60 minutes", popular: false,
     items: ["8 to 10 pages", "3 design revision rounds", "Tailored design direction", "Advanced conversion-focused structure", "Refined interactions and animations", "Editable content / blog (CMS) or booking system integration", "Multilingual-ready structure", "Enhanced Local SEO foundations", "Analytics, Search Console & conversion tracking"],
     care: ["Hosting, SSL and backups", "Uptime and security monitoring", "Technical updates", "Priority support: reply within one working day", "Quarterly technical & SEO health check"] },
 ];
 
 const elPlans: PricingPlan[] = [
-  { name: "Professional Website Foundation", short: "Foundation", setup: "699 €", sale: "599 €", monthly: "49 €", monthlySale: "29 €", best: "Μικρές επιχειρήσεις που χρειάζονται μια επαγγελματική, αξιόπιστη online παρουσία.", minutes: "15 λεπτά", popular: false,
+  { name: "Professional Website Foundation", short: "Foundation", setup: "599 €", sale: "499 €", monthly: "49 €", monthlySale: "29 €", best: "Μικρές επιχειρήσεις που χρειάζονται μια επαγγελματική, αξιόπιστη online παρουσία.", minutes: "15 λεπτά", popular: false,
     items: ["Έως 4 σελίδες", "1 γύρος αλλαγών στον σχεδιασμό", "Responsive σχεδιασμός, με προτεραιότητα στο κινητό", "Φόρμα επικοινωνίας", "Google Maps", "WhatsApp / κλήση με ένα πάτημα", "Βάσεις SEO: τίτλοι, sitemap και δομημένα δεδομένα", "Ρύθμιση Google Analytics", "Δημοσίευση στο domain σας με SSL"],
     care: ["Hosting, SSL και αντίγραφα ασφαλείας", "Παρακολούθηση διαθεσιμότητας και ασφάλειας", "Τεχνικές ενημερώσεις"] },
-  { name: "Custom Growth Website", short: "Growth", setup: "899 €", sale: "699 €", monthly: "69 €", monthlySale: "49 €", best: "Επιχειρήσεις που θέλουν μια πιο δυνατή ιστοσελίδα, χτισμένη γύρω από την ορατότητα, τα αιτήματα και τις κρατήσεις.", minutes: "30 λεπτά", popular: true,
+  { name: "Custom Growth Website", short: "Growth", setup: "699 €", sale: "599 €", monthly: "69 €", monthlySale: "49 €", best: "Επιχειρήσεις που θέλουν μια πιο δυνατή ιστοσελίδα, χτισμένη γύρω από την ορατότητα, τα αιτήματα και τις κρατήσεις.", minutes: "30 λεπτά", popular: true,
     items: ["5 έως 7 σελίδες", "2 γύροι αλλαγών στον σχεδιασμό", "Εξατομικευμένη σχεδιαστική κατεύθυνση", "Δομή σελίδων με στόχο τις μετατροπές", "Βελτίωση κειμένων", "Δημιουργία & βελτιστοποίηση Google Business Profile", "Βάσεις τοπικού SEO", "Analytics, Search Console & μέτρηση μετατροπών", "Φόρμα αιτήματος ή κράτησης", "WhatsApp και κλήση με ένα πάτημα", "Βελτιστοποίηση ταχύτητας"],
     care: ["Hosting, SSL και αντίγραφα ασφαλείας", "Παρακολούθηση διαθεσιμότητας και ασφάλειας", "Τεχνικές ενημερώσεις", "Μηνιαίος έλεγχος analytics"] },
-  { name: "Advanced Digital Presence", short: "Advanced", setup: "1.099 €", sale: "899 €", monthly: "119 €", monthlySale: "89 €", best: "Επιχειρήσεις που χρειάζονται μεγαλύτερη ιστοσελίδα, με περισσότερες λειτουργίες, πιο δυνατή δομή μετατροπών και προτεραιότητα στην υποστήριξη.", minutes: "60 λεπτά", popular: false,
+  { name: "Advanced Digital Presence", short: "Advanced", setup: "799 €", sale: "699 €", monthly: "119 €", monthlySale: "89 €", best: "Επιχειρήσεις που χρειάζονται μεγαλύτερη ιστοσελίδα, με περισσότερες λειτουργίες, πιο δυνατή δομή μετατροπών και προτεραιότητα στην υποστήριξη.", minutes: "60 λεπτά", popular: false,
     items: ["8 έως 10 σελίδες", "3 γύροι αλλαγών στον σχεδιασμό", "Σχεδιαστική κατεύθυνση στα μέτρα σας", "Προηγμένη δομή με στόχο τις μετατροπές", "Προσεγμένες αλληλεπιδράσεις και animations", "Επεξεργάσιμο περιεχόμενο / blog (CMS) ή σύνδεση συστήματος κρατήσεων", "Δομή έτοιμη για πολλές γλώσσες", "Ενισχυμένες βάσεις τοπικού SEO", "Analytics, Search Console & μέτρηση μετατροπών"],
     care: ["Hosting, SSL και αντίγραφα ασφαλείας", "Παρακολούθηση διαθεσιμότητας και ασφάλειας", "Τεχνικές ενημερώσεις", "Προτεραιότητα στην υποστήριξη: απάντηση μέσα σε μία εργάσιμη ημέρα", "Τριμηνιαίος τεχνικός έλεγχος και έλεγχος SEO"] },
 ];
@@ -70,9 +70,9 @@ const en = {
   industriesEyebrow: "Built for your type of business",
   industriesTitle: "See what it looks like for a business like yours.",
   industries: [
-    { title: "Dental & medical clinics", body: "Clear treatment pages that answer patients’ worries, with booking one step away.", price: "€899", sale: "€699", href: "/work/aura-dental", cta: "See the Aura Dental concept" },
-    { title: "Real estate agencies", body: "Property search with filters, editorial listing pages and private enquiries.", price: "€1,099", sale: "€899", href: "/work/nova-estates", cta: "See the Nova Estates concept" },
-    { title: "Beauty & wellness studios", body: "A short treatment menu, therapists by name and booking or WhatsApp on every page.", price: "€899", sale: "€699", href: "/work/vela-studio", cta: "See the Vela Studio concept" },
+    { title: "Dental & medical clinics", body: "Clear treatment pages that answer patients’ worries, with booking one step away.", price: "€699", sale: "€599", href: "/work/aura-dental", cta: "See the Aura Dental concept" },
+    { title: "Real estate agencies", body: "Property search with filters, editorial listing pages and private enquiries.", price: "€799", sale: "€699", href: "/work/nova-estates", cta: "See the Nova Estates concept" },
+    { title: "Beauty & wellness studios", body: "A short treatment menu, therapists by name and booking or WhatsApp on every page.", price: "€699", sale: "€599", href: "/work/vela-studio", cta: "See the Vela Studio concept" },
     { title: "Restaurants, cafés & taverns", body: "Menu, QR menu and table booking, with ordering to the kitchen when you are ready.", price: "€990", sale: "€890", href: "/free-prototype", cta: "Get a free homepage prototype" },
   ] as Industry[],
   addons: [["Additional page", "from €69"], ["Extra language setup (translation separate)", "€150 to €300"], ["Business email setup", "€49"], ["Domain and DNS setup (plus the domain itself)", "€29"], ["Google Ads setup & conversion tracking", "Quote"], ["CRM integration", "Quote"], ["Newsletter integration", "Quote"], ["Custom AI integrations", "On request"], ["Monthly analytics reporting", "Quote"], ["Photography & video (through a partner)", "Quote"], ["Website migration after technical review", "Quote"]] as [string, string][],
@@ -89,10 +89,10 @@ const en = {
     perMonth: "/ month",
     updates: "Up to {minutes} of updates a month",
     terms: "Optional. 3-month minimum, then month-to-month, cancel with 30 days’ notice.",
-    offerNote: "Black Friday Website Care prices",
+    offerNote: "Christmas Website Care prices",
     cta: "Add Website Care",
   },
-  offer: { lead: "Black Friday: up to €200 off every website package, €100 to €150 off every solution and Website Care from €29 a month, for projects agreed by Monday 30 November.", was: "Regular price" },
+  offer: { lead: "Our Christmas offer: websites from €499, €100 off every package, €100 to €150 off every solution and Website Care from €29 a month, for projects agreed by Wednesday 6 January.", was: "Regular price" },
   eyebrow: "Transparent pricing",
   titleLead: "Start with the",
   titleAccent: "right foundation.",
@@ -138,9 +138,9 @@ const el: typeof en = {
   industriesEyebrow: "Για το είδος της επιχείρησής σας",
   industriesTitle: "Δείτε πώς φαίνεται για μια επιχείρηση σαν τη δική σας.",
   industries: [
-    { title: "Οδοντιατρεία & ιατρεία", body: "Ξεκάθαρες σελίδες θεραπειών που απαντούν στις ανησυχίες των ασθενών, με την κράτηση ένα βήμα μακριά.", price: "899 €", sale: "699 €", href: "/work/aura-dental", cta: "Δείτε το concept Aura Dental" },
-    { title: "Μεσιτικά γραφεία", body: "Αναζήτηση ακινήτων με φίλτρα, προσεγμένες σελίδες ακινήτων και ιδιωτικά αιτήματα.", price: "1.099 €", sale: "899 €", href: "/work/nova-estates", cta: "Δείτε το concept Nova Estates" },
-    { title: "Studios ομορφιάς & ευεξίας", body: "Σύντομο μενού θεραπειών, οι θεραπευτές με το όνομά τους και κράτηση ή WhatsApp σε κάθε σελίδα.", price: "899 €", sale: "699 €", href: "/work/vela-studio", cta: "Δείτε το concept Vela Studio" },
+    { title: "Οδοντιατρεία & ιατρεία", body: "Ξεκάθαρες σελίδες θεραπειών που απαντούν στις ανησυχίες των ασθενών, με την κράτηση ένα βήμα μακριά.", price: "699 €", sale: "599 €", href: "/work/aura-dental", cta: "Δείτε το concept Aura Dental" },
+    { title: "Μεσιτικά γραφεία", body: "Αναζήτηση ακινήτων με φίλτρα, προσεγμένες σελίδες ακινήτων και ιδιωτικά αιτήματα.", price: "799 €", sale: "699 €", href: "/work/nova-estates", cta: "Δείτε το concept Nova Estates" },
+    { title: "Studios ομορφιάς & ευεξίας", body: "Σύντομο μενού θεραπειών, οι θεραπευτές με το όνομά τους και κράτηση ή WhatsApp σε κάθε σελίδα.", price: "699 €", sale: "599 €", href: "/work/vela-studio", cta: "Δείτε το concept Vela Studio" },
     { title: "Εστιατόρια, καφέ & ταβέρνες", body: "Μενού, QR μενού και κράτηση τραπεζιού, με παραγγελίες στην κουζίνα όταν είστε έτοιμοι.", price: "990 €", sale: "890 €", href: "/free-prototype", cta: "Πάρτε δωρεάν πρωτότυπο αρχικής σελίδας" },
   ],
   addons: [["Επιπλέον σελίδα", "από 69 €"], ["Ρύθμιση επιπλέον γλώσσας (η μετάφραση χρεώνεται ξεχωριστά)", "150 € έως 300 €"], ["Ρύθμιση εταιρικού email", "49 €"], ["Ρύθμιση domain και DNS (συν το κόστος του domain)", "29 €"], ["Ρύθμιση Google Ads & μέτρηση μετατροπών", "Με προσφορά"], ["Διασύνδεση με CRM", "Με προσφορά"], ["Διασύνδεση newsletter", "Με προσφορά"], ["Εξειδικευμένες διασυνδέσεις AI", "Κατόπιν αιτήματος"], ["Μηνιαίες αναφορές analytics", "Με προσφορά"], ["Φωτογράφιση & βίντεο (μέσω συνεργάτη)", "Με προσφορά"], ["Μεταφορά ιστοσελίδας μετά από τεχνικό έλεγχο", "Με προσφορά"]],
@@ -157,10 +157,10 @@ const el: typeof en = {
     perMonth: "/ μήνα",
     updates: "Έως {minutes} αλλαγές τον μήνα",
     terms: "Προαιρετικό. Ελάχιστη διάρκεια 3 μηνών, μετά ανά μήνα, με ειδοποίηση διακοπής 30 ημερών.",
-    offerNote: "Τιμές Website Care για τη Black Friday",
+    offerNote: "Χριστουγεννιάτικες τιμές Website Care",
     cta: "Προσθήκη Website Care",
   },
-  offer: { lead: "Black Friday: έως 200 € έκπτωση σε κάθε πακέτο ιστοσελίδας, 100 € έως 150 € σε κάθε λύση και Website Care από 29 € τον μήνα, για έργα που θα συμφωνηθούν έως τη Δευτέρα 30 Νοεμβρίου.", was: "Κανονική τιμή" },
+  offer: { lead: "Η χριστουγεννιάτικη προσφορά μας: ιστοσελίδες από 499 €, 100 € έκπτωση σε κάθε πακέτο, 100 € έως 150 € σε κάθε λύση και Website Care από 29 € τον μήνα, για έργα που θα συμφωνηθούν έως την Τετάρτη 6 Ιανουαρίου.", was: "Κανονική τιμή" },
   eyebrow: "Διαφανείς τιμές",
   titleLead: "Ξεκινήστε με",
   titleAccent: "τη σωστή βάση.",
@@ -190,13 +190,13 @@ const copy = { en, el };
 function resolved(locale: Locale) {
   const t = copy[locale];
   const plans = t.plans.map((plan) => {
-    if (!blackFriday.active) return plan;
+    if (!festiveOffer.active) return plan;
     const setup = plan.sale ? { setup: plan.sale, was: plan.setup, saving: savingLabel(locale, plan.setup, plan.sale) } : {};
     const care = plan.monthlySale ? { monthly: plan.monthlySale, monthlyWas: plan.monthly, careSaving: savingLabel(locale, plan.monthly, plan.monthlySale) } : {};
     return { ...plan, ...setup, ...care };
   });
   const monthly = t.monthly.map((m) => { const x = priced(m); return { ...x, body: x.body.replace("{growth}", plans[1].monthly).replace("{advanced}", plans[2].monthly) }; });
-  const solutions = t.solutions.map((s) => { const x = priced(s); return blackFriday.active && s.saleNote ? { ...x, note: s.saleNote } : x; });
+  const solutions = t.solutions.map((s) => { const x = priced(s); return festiveOffer.active && s.saleNote ? { ...x, note: s.saleNote } : x; });
   const industries = t.industries.map(priced);
   const solutionPrice = (name: string) => solutions.find((s) => s.name === name)?.price ?? "";
   const metaDescription = t.metaDescription.replace("{website}", plans[0].setup).replace("{booking}", solutionPrice("Online Booking System")).replace("{shop}", solutionPrice("E-shop"));
@@ -218,7 +218,7 @@ function pricingSchema(locale: Locale) {
     price: toNumber(price),
     priceCurrency: "EUR",
     url,
-    ...(blackFriday.active ? { priceValidUntil: blackFriday.until } : {}),
+    ...(festiveOffer.active ? { priceValidUntil: festiveOffer.until } : {}),
     itemOffered: { "@type": "Service", name, description, provider, areaServed: { "@type": "Country", name: "Cyprus" } },
     ...(perMonth ? { priceSpecification: { "@type": "UnitPriceSpecification", price: toNumber(price), priceCurrency: "EUR", unitCode: "MON", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } } } : {}),
   });
@@ -241,24 +241,24 @@ export function PricingView({ locale }: { locale: Locale }) {
   const t = resolved(locale);
   const was = (price?: string) => price ? <s className="price-was"><span className="sr-only">{t.offer.was}: </span>{price}</s> : null;
   const save = (regular: string | undefined, now: string) => regular ? <span className="save-chip">{savingLabel(locale, regular, now)}</span> : null;
-  const ribbon = blackFriday.ribbon[locale];
+  const ribbon = festiveOffer.ribbon[locale];
   const contactPath = getDictionary(locale).pricing.contactPath;
   return <main className="motion-page pricing-motion-page"><PageMotion /><PageTracker event="pricing_view" />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema(locale)).replace(/</g, "\\u003c") }} />
-    {blackFriday.active && <div className="offer-ribbon"><div className="offer-ribbon-track">{[0, 1].map((copyIndex) => <p key={copyIndex} aria-hidden={copyIndex === 1 || undefined}>{[...ribbon, ...ribbon].map((item, i) => <span key={i}>{item}</span>)}</p>)}</div></div>}
-    <section className={`lit-hero pricing-lit-hero${blackFriday.active ? " is-offer" : ""}`}><div className="site-container lit-hero-grid">
-      <div>{blackFriday.active ? <p className="offer-badge"><b>{blackFriday.label[locale]}</b><span>{blackFriday.ends[locale]}</span></p> : <p className="eyebrow">{t.eyebrow}</p>}<h1>{t.titleLead} <em>{t.titleAccent}</em></h1><p className="lit-hero-lead">{blackFriday.active ? t.offer.lead : t.lead}</p>{blackFriday.active && <OfferCountdown endsAt={blackFriday.endsAt} labels={blackFriday.countdown[locale]} />}</div>
+    {festiveOffer.active && <div className="offer-ribbon"><div className="offer-ribbon-track">{[0, 1].map((copyIndex) => <p key={copyIndex} aria-hidden={copyIndex === 1 || undefined}>{[...ribbon, ...ribbon].map((item, i) => <span key={i}>{item}</span>)}</p>)}</div></div>}
+    <section className={`lit-hero pricing-lit-hero${festiveOffer.active ? " is-offer" : ""}`}><div className="site-container lit-hero-grid">
+      <div>{festiveOffer.active ? <p className="offer-badge"><b>{festiveOffer.label[locale]}</b><span>{festiveOffer.ends[locale]}</span></p> : <p className="eyebrow">{t.eyebrow}</p>}<h1>{t.titleLead} <em>{t.titleAccent}</em></h1><p className="lit-hero-lead">{festiveOffer.active ? t.offer.lead : t.lead}</p>{festiveOffer.active && <OfferCountdown endsAt={festiveOffer.endsAt} labels={festiveOffer.countdown[locale]} />}</div>
       <div className="price-summary">
         <div className="price-summary-head"><span>{t.summary.head}</span><span>{t.summary.setup}</span><span>{t.summary.care}</span></div>
         {t.plans.map((plan) => <div className={`price-summary-row${plan.popular ? " is-popular" : ""}`} key={plan.name}><span>{plan.name}{plan.popular && <em>{t.summary.popular}</em>}</span><strong>{was(plan.was)}{plan.setup}</strong><small>{was(plan.monthlyWas)}{plan.monthly}</small></div>)}
         <div className="price-summary-foot"><span><b>50%</b> {t.summary.deposit}</span><span><b>50%</b> {t.summary.beforeLaunch}</span><span>{t.summary.optional}</span></div>
       </div>
     </div></section>
-    <section className="pricing-section section-pad"><div className="site-container"><Pricing plans={t.plans} copy={getDictionary(locale).pricing} wasLabel={t.offer.was} careOffer={blackFriday.active ? `${blackFriday.label[locale]} · ${t.fromLabel.toLowerCase()} ${t.plans[0].monthly}${t.care.perMonth}` : ""} /><p className="pricing-scope-note">{t.scopeNote} {t.finalNote}</p></div></section>
+    <section className="pricing-section section-pad"><div className="site-container"><Pricing plans={t.plans} copy={getDictionary(locale).pricing} wasLabel={t.offer.was} careOffer={festiveOffer.active ? `${festiveOffer.label[locale]} · ${t.fromLabel.toLowerCase()} ${t.plans[0].monthly}${t.care.perMonth}` : ""} /><p className="pricing-scope-note">{t.scopeNote} {t.finalNote}</p></div></section>
     <section className="care-band section-pad" id="website-care"><div className="site-container care-band-grid">
       <div data-motion="rise"><p className="eyebrow">{t.care.eyebrow}</p><h2>{t.care.title}</h2><p>{t.care.body}</p><p className="care-terms">{t.care.terms}</p></div>
       <div className="care-tiers" data-motion="rise">
-        {blackFriday.active && <p className="care-offer"><b>{blackFriday.label[locale]}</b><span>{t.care.offerNote}</span></p>}
+        {festiveOffer.active && <p className="care-offer"><b>{festiveOffer.label[locale]}</b><span>{t.care.offerNote}</span></p>}
         {t.plans.map((plan) => <div className={`care-tier${plan.popular ? " is-popular" : ""}`} key={plan.name}>
           <div><strong className="care-tier-name">{plan.short}</strong><span>{t.care.updates.replace("{minutes}", plan.minutes)}</span></div>
           <div className="care-tier-price">{was(plan.monthlyWas)}<strong>{plan.monthly}</strong><small>{t.care.perMonth}</small>{plan.careSaving && <span className="save-chip">{plan.careSaving} {t.care.perMonth}</span>}</div>
