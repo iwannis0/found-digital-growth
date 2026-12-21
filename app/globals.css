@@ -2181,7 +2181,7 @@ body:has(.admin-login) > .site-header, body:has(.admin-login) > .site-footer { d
 .price-was { color: var(--xmas-red); font-size: .8em; font-weight: 600; letter-spacing: -.02em; text-decoration-color: var(--xmas-red); text-decoration-thickness: 2px; }
 .solution-price { flex-wrap: wrap; }
 .solution-price .price-was { font-size: 1.05rem; }
-.price-summary-row strong .price-was { display: block; color: var(--xmas-strike); font-size: .5em; letter-spacing: 0; line-height: 1.1; text-decoration-color: var(--xmas-strike); }
+.price-summary-row strong .price-was { display: block; margin-bottom: 4px; color: #ece8dc; font-size: .52em; font-weight: 500; letter-spacing: .03em; line-height: 1.2; text-decoration-color: #FF5A60; text-decoration-thickness: 1px; }
 
 .save-chip { display: inline-flex; align-self: center; align-items: center; gap: 6px; width: max-content; border-radius: 999px; background: var(--xmas-green); color: var(--xmas-cream); padding: 5px 11px; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .save-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--xmas-gold); box-shadow: 0 0 8px var(--xmas-gold); }
@@ -2225,7 +2225,7 @@ body:has(.admin-login) > .site-header, body:has(.admin-login) > .site-footer { d
 .care-pill b { font-weight: 800; }
 
 .monthly-card.is-featured { border: 2px solid var(--acid); box-shadow: 0 18px 40px #3F35B51f; }
-.price-summary-row small .price-was { display: block; color: var(--xmas-strike); font-size: .85em; text-decoration-color: var(--xmas-strike); }
+.price-summary-row small .price-was { display: block; margin-bottom: 2px; color: #ece8dc; font-size: .9em; font-weight: 500; letter-spacing: .03em; text-decoration-color: #FF5A60; text-decoration-thickness: 1px; }
 
 @media (max-width: 900px) {
   .care-band-grid { grid-template-columns: 1fr; gap: 32px; }
