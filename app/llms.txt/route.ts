@@ -23,13 +23,13 @@ Nicosia, Limassol, Larnaca, Paphos, Paralimni, Ayia Napa and across Cyprus. Proj
 ## Pricing
 All prices in EUR, one-off unless marked per month. Full pricing: ${siteConfig.url}/pricing
 ${festiveOffer.active ? `
-Christmas offer until ${festiveOffer.until}: website packages at EUR 499, 599 and 799, and EUR 100 to 150 off each solution (booking from EUR 690, e-shop from EUR 1,050, restaurant website from EUR 890, restaurant ordering from EUR 1,550, custom web app from EUR 2,350), and Website Care at EUR 29, 49 or 89 per month depending on the package. Regular prices are listed below.
+Christmas offer until ${festiveOffer.until}: website packages at EUR 499, 599 and 699, and EUR 100 to 150 off each solution (booking from EUR 690, e-shop from EUR 1,050, restaurant website from EUR 890, restaurant ordering from EUR 1,550, custom web app from EUR 2,350), and Website Care at EUR 29, 49 or 89 per month depending on the package. Regular prices are listed below.
 ` : ""}
 
 Website packages:
-- Professional Website Foundation (up to 4 pages): EUR 699
-- Custom Growth Website (5 to 7 pages, Google Business and local SEO setup): EUR 899
-- Advanced Digital Presence (8 to 10 pages, CMS or booking integration): EUR 1,099
+- Professional Website Foundation (up to 4 pages): EUR 599
+- Custom Growth Website (5 to 7 pages, Google Business and local SEO setup): EUR 699
+- Advanced Digital Presence (8 to 10 pages, CMS or booking integration): EUR 799
 
 Solutions (starting prices):
 - Online booking system: from EUR 790, or EUR 390 added to any website package
