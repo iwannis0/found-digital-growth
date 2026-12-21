@@ -2188,6 +2188,8 @@ body:has(.admin-login) > .site-header, body:has(.admin-login) > .site-footer { d
 .solution-price .save-chip { margin-left: 4px; }
 
 @media (max-width: 760px) {
+  .offer-badge { flex-direction: column; align-items: flex-start; gap: 10px; border: 0; background: none; padding: 0; }
+  .offer-badge span { padding-left: 4px; color: #cfd8d1; }
   .offer-countdown li { min-width: 0; flex: 1; }
   .offer-countdown strong { font-size: 1.4rem; }
 }
